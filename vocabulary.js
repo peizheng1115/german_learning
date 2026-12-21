@@ -17,6 +17,14 @@
       { word: 'der Kompromiss', type: 'Nomen', explanation: 'eine Lösung für beide Seiten', chinese: '折中方案' },
       { word: 'tauschen', type: 'Verb', explanation: 'A bekommt B, B bekommt A', chinese: '交换' },
       { word: 'verschieben', type: 'Verb', explanation: 'später machen', chinese: '推迟' },
+      { word: 'der Auftrag', type: 'Nomen', explanation: 'eine Aufgabe von einer anderen Person', chinese: '任务' },
+      { word: 'zusätzlich', type: 'Adjektiv / Adverb', explanation: 'extra, noch dazu', chinese: '额外的' },
+      { word: 'bearbeiten', type: 'Verb', explanation: 'eine Aufgabe machen', chinese: '处理' },
+      { word: 'erledigen', type: 'Verb', explanation: 'eine Aufgabe fertig machen', chinese: '完成' },
+      { word: 'der Vorschlag', type: 'Nomen', explanation: 'eine Idee für eine Lösung', chinese: '建议' },
+      { word: 'reagieren auf', type: 'Redewendung', explanation: 'auf etwas antworten', chinese: '回应' },
+      { word: 'zuordnen', type: 'Verb', explanation: 'in die richtige Gruppe legen', chinese: '归类' },
+      { word: 'Bescheid sagen', type: 'Redewendung', explanation: 'jemanden informieren', chinese: '通知某人' },
     ],
   };
 
