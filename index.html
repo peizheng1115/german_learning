@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ee">
+    <meta
+      name="description"
+      content="Dein persönlicher Lernraum für Schritte plus Neu 6 Schweiz: Kursbuch, Arbeitsbuch, Audios, Transkriptionen und Lösungen."
+    >
+    <title>Mein Lernraum · Schritte plus Neu 6</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="audio-library.js" defer></script>
+    <script src="app.js?v=4" defer></script>
+  </head>
+  <body>
+    <aside class="file-protocol-notice" id="file-protocol-notice" role="status" hidden>
+      <strong>Audios nicht verfügbar?</strong>
+      <span> Starte <code>start-website.bat</code> im Lernordner und öffne die Seite über den lokalen Server.</span>
+    </aside>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mein Lernraum – Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 5.5h18v21l-9-5.7-9 5.7v-21Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M12 12h8M12 16h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">mein<span>lernraum</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Hauptnavigation">
+        <a class="nav-link" href="conversation.html">Sprechtraining</a>
+        <a class="nav-link" href="vocabulary.html">Wortschatz</a>
+      </nav>
+      <div class="topbar-course">
+        <span class="status-dot" aria-hidden="true"></span>
+        SCHRITTE PLUS NEU 6 <span class="topbar-divider">/</span> SCHWEIZ
+      </div>
+      <a class="progress-link" href="#lernbereich">
+        <span class="progress-star" aria-hidden="true">✳</span>
+        <span id="header-progress">0 gelernt</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> DEIN PERSÖNLICHER DEUTSCHKURS</p>
+          <h1 id="welcome-title">Ein Schritt nach dem<br><span>anderen.</span></h1>
+          <p class="welcome-text">Hör genau hin, lies mit und übe in deinem Tempo. Alles für deine nächste Lerneinheit an einem Ort.</p>
+          <a class="welcome-cta" href="#lektion-overview">
+            Lektionen ansehen <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-path"></div>
+          <div class="art-card art-card-top">
+            <span class="art-card-icon">♫</span>
+            <span>Hören &amp; verstehen</span>
+          </div>
+          <div class="art-card art-card-bottom">
+            <span class="art-check">✓</span>
+            <span>In deinem Rhythmus</span>
+          </div>
+          <div class="art-book">
+            <span class="book-page"></span>
+            <span class="book-page"></span>
+            <span class="book-page"></span>
+            <span class="book-spine"></span>
+          </div>
+          <span class="art-spark art-spark-one">✳</span>
+          <span class="art-spark art-spark-two">✦</span>
+        </div>
+        <div class="welcome-note"><span aria-hidden="true">✳</span> Kleine Schritte. Große Fortschritte.</div>
+      </section>
+
+      <section class="lesson-overview" id="lektion-overview" aria-labelledby="lesson-overview-title">
+        <div class="section-heading lesson-overview-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> AUF EINEN BLICK</p>
+            <h2 id="lesson-overview-title">Was du in Lektion 8–14 lernst</h2>
+          </div>
+          <p class="section-hint">Grammatik, Sprache, Alltag – jede Lektion mit einem Ziel.</p>
+        </div>
+        <div class="lesson-overview-grid" id="lesson-overview-grid"></div>
+      </section>
+
+      <section class="study-section" id="lernbereich" aria-labelledby="study-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> DEIN LERNBEREICH</p>
+            <h2 id="study-title">Was möchtest du üben?</h2>
+          </div>
+          <p class="section-hint">Wähle ein Buch und starte mit einer Hörübung.</p>
+        </div>
+
+        <div class="book-tabs" role="tablist" aria-label="Lernbuch auswählen">
+          <button class="book-tab is-active" id="tab-kb" type="button" role="tab" aria-selected="true" aria-controls="book-panel" data-book="KB">
+            <span class="tab-icon tab-icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 5.5c2.9-.9 5.4-.5 7.5 1v13c-2.1-1.5-4.6-1.9-7.5-1V5.5Zm15 0c-2.9-.9-5.4-.5-7.5 1v13c2.1-1.5 4.6-1.9 7.5-1V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="tab-copy"><span class="tab-title">Kursbuch</span><span class="tab-subtitle">Hören, verstehen, entdecken</span></span>
+            <span class="tab-count" id="count-kb">92 Audios</span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="book-tab" id="tab-ab" type="button" role="tab" aria-selected="false" aria-controls="book-panel" data-book="AB">
+            <span class="tab-icon tab-icon-orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="tab-copy"><span class="tab-title">Arbeitsbuch</span><span class="tab-subtitle">Üben, wiederholen, festigen</span></span>
+            <span class="tab-count" id="count-ab">53 Audios</span>
+            <span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="book-summary" id="book-panel" role="tabpanel" aria-labelledby="tab-kb">
+          <div class="summary-copy">
+            <span class="summary-label" id="summary-label">DEIN KURSBUCH</span>
+            <h3 id="book-title">Kursbuch</h3>
+            <p id="book-description">Entdecke die Hörtexte aus dem Kursbuch. Hör erst einmal zu – und lies dann mit.</p>
+          </div>
+          <div class="summary-progress">
+            <div class="summary-progress-top"><span>Dein Fortschritt</span><strong id="book-progress-label">0 von 92</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Fortschritt im aktuellen Buch" aria-valuemin="0" aria-valuemax="92" aria-valuenow="0" id="book-progress-bar"><span id="book-progress-fill"></span></div>
+            <span class="progress-caption" id="progress-caption">Jeder Track bringt dich weiter.</span>
+          </div>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="lesson-picker">
+            <span class="toolbar-label">LEKTION</span>
+            <div class="lesson-chips" id="lesson-chips" aria-label="Nach Lektion filtern"></div>
+          </div>
+          <div class="filter-tools">
+            <label class="search-box">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.6" stroke="currentColor" stroke-width="1.7"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span class="visually-hidden">Audios suchen</span>
+              <input id="search-input" type="search" placeholder="Audio oder Übung suchen…" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="visually-hidden" for="status-filter">Audios filtern</label>
+            <select id="status-filter" class="status-select">
+              <option value="all">Alle Audios</option>
+              <option value="open">Noch offen</option>
+              <option value="done">Schon geübt</option>
+              <option value="saved">Merkliste</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-heading">
+          <h3 id="results-title">Alle Hörübungen</h3>
+          <span id="results-count" aria-live="polite"></span>
+        </div>
+        <div class="audio-grid" id="audio-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>Keine passenden Audios gefunden</h3>
+          <p>Versuch es mit einem anderen Suchbegriff oder Filter.</p>
+        </div>
+
+        <section class="resources" aria-labelledby="resources-title">
+          <div class="resources-intro">
+            <span class="resource-icon" aria-hidden="true">↗</span>
+            <div><h3 id="resources-title">Deine Lernunterlagen</h3><p>Transkriptionen zum Mitlesen und Lösungen zum Überprüfen.</p></div>
+          </div>
+          <div class="resource-links">
+            <a href="601085_KB_Transkripte.pdf" target="_blank" rel="noopener"><span class="resource-type">KB</span><span>Kursbuch-Transkripte <small>PDF öffnen</small></span><span aria-hidden="true">↗</span></a>
+            <a href="601085_AB_Transkripte.pdf" target="_blank" rel="noopener"><span class="resource-type resource-type-orange">AB</span><span>Arbeitsbuch-Transkripte <small>PDF öffnen</small></span><span aria-hidden="true">↗</span></a>
+            <a href="Schritte-plus-Neu-6_CH_Transkriptionen_KB.pdf" target="_blank" rel="noopener"><span class="resource-type">KB</span><span>Weitere Kursbuch-Transkriptionen <small>PDF öffnen</small></span><span aria-hidden="true">↗</span></a>
+            <a href="Schritte-plus-Neu-6_CH_Loesungen_KB.pdf" target="_blank" rel="noopener"><span class="resource-type">KB</span><span>Kursbuch-Lösungen <small>PDF öffnen</small></span><span aria-hidden="true">↗</span></a>
+            <a href="Schritte-plus-Neu-6_CH_Loesungen_AB.pdf" target="_blank" rel="noopener"><span class="resource-type resource-type-orange">AB</span><span>Arbeitsbuch-Lösungen <small>PDF öffnen</small></span><span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="resource-note"><span aria-hidden="true">ⓘ</span> Die PDFs enthalten die vollständigen Unterlagen. Wähle im passenden Dokument die Lektion und Übung deines Audios.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="footer-mark" aria-hidden="true">✳</span>
+      <span>Mit Ruhe lernen. Mit jedem Hören sicherer werden.</span>
+      <span class="footer-right">DEIN LERNRAUM · SCHWEIZ</span>
+    </footer>
+    <div class="storage-notice" id="storage-notice" role="status" hidden></div>
+    <dialog class="practice-dialog" id="practice-dialog" aria-labelledby="practice-title">
+      <div class="practice-dialog-header">
+        <div>
+          <p class="practice-eyebrow" id="practice-meta"></p>
+          <h2 id="practice-title">Nachsprechübung</h2>
+        </div>
+        <button class="practice-close" id="practice-close" type="button" aria-label="Übung schließen">×</button>
+      </div>
+      <div class="practice-dialog-body">
+        <section class="practice-listen">
+          <div class="practice-section-heading">
+            <span>1</span>
+            <div>
+              <strong>Zuhören</strong>
+              <small>Höre zuerst das Audio genau.</small>
+            </div>
+          </div>
+          <audio id="practice-audio" controls preload="none"></audio>
+          <a class="practice-transcript-link" id="practice-transcript" target="_blank" rel="noopener">
+            ▤ Zum offiziellen Transkript
+          </a>
+        </section>
+        <section class="practice-speak">
+          <div class="practice-section-heading">
+            <span>2</span>
+            <div>
+              <strong>Nachsprechen</strong>
+              <small>Kopiere den passenden Text aus dem Transkript oder lies frei nach.</small>
+            </div>
+          </div>
+          <label class="practice-script-label" for="practice-script">Dein Übungstext</label>
+          <textarea id="practice-script" rows="5" placeholder="Hier den Text aus dem Transkript einfügen oder eine eigene Antwort schreiben…"></textarea>
+          <div class="practice-controls">
+            <button class="practice-record" id="practice-record" type="button">● Aufnahme starten</button>
+            <button class="practice-recognition" id="practice-recognition" type="button">Aa Gesprochenen Text erkennen</button>
+            <button class="practice-recognition" id="practice-compare" type="button">Vergleich anzeigen</button>
+          </div>
+          <p class="practice-status" id="practice-status" role="status"></p>
+          <audio id="practice-playback" controls hidden></audio>
+        </section>
+        <section class="practice-result" id="practice-result" hidden>
+          <div class="practice-section-heading">
+            <span>3</span>
+            <div>
+              <strong>Vergleich</strong>
+              <small>Ein einfacher Wortvergleich hilft beim Üben.</small>
+            </div>
+          </div>
+          <div class="practice-score" id="practice-score"></div>
+          <div class="practice-comparison" id="practice-comparison"></div>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>

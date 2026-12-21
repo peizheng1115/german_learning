@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ee">
+    <title>Wortschatz · Mein Lernraum</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="vocabulary.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Zur Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 5.5h18v21l-9-5.7-9 5.7v-21Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M12 12h8M12 16h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">mein<span>lernraum</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Hauptnavigation">
+        <a class="nav-link" href="index.html">Hörübungen</a>
+        <a class="nav-link" href="conversation.html">Sprechtraining</a>
+      </nav>
+      <a class="progress-link" href="index.html#lernbereich">Zurück zum Kurs</a>
+    </header>
+
+    <main class="vocabulary-page">
+      <section class="vocabulary-hero">
+        <p class="eyebrow"><span class="eyebrow-line"></span> DEIN WORTSCHATZ</p>
+        <h1>Lerne die Wörter nach Lektion</h1>
+        <p>Höre Wörter aus, speichere deine Merkliste und suche auf Deutsch oder auf Chinesisch.</p>
+      </section>
+
+      <div class="vocabulary-toolbar">
+        <div class="vocabulary-lessons" id="vocabulary-lessons" aria-label="Lektionen"></div>
+        <div class="vocabulary-tools">
+          <input class="vocabulary-search" id="vocabulary-search" type="search" placeholder="Wort suchen…">
+          <select class="vocabulary-filter" id="vocabulary-filter" aria-label="Wortliste filtern">
+            <option value="all">Alle Wörter</option>
+            <option value="saved">Merkliste</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="vocabulary-summary">
+        <h2 id="vocabulary-title">Lektion 8</h2>
+        <span class="vocabulary-count" id="vocabulary-count"></span>
+      </div>
+      <div class="vocabulary-grid" id="vocabulary-grid" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

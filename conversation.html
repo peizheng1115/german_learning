@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ee">
+    <title>Sprechtraining · Mein Lernraum</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="conversation.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Zur Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 5.5h18v21l-9-5.7-9 5.7v-21Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M12 12h8M12 16h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">mein<span>lernraum</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Hauptnavigation">
+        <a class="nav-link" href="index.html">Hörübungen</a>
+        <a class="nav-link" href="vocabulary.html">Wortschatz</a>
+      </nav>
+      <a class="progress-link" href="index.html#lernbereich">Zurück zum Kurs</a>
+    </header>
+
+    <main class="conversation-page">
+      <section class="conversation-hero">
+        <p class="eyebrow"><span class="eyebrow-line"></span> DEIN AI-SPRECHPARTNER</p>
+        <h1>Sprich über ein Thema</h1>
+        <p>Wähle ein Thema und ein Sprachniveau. Der Coach stellt Fragen und führt das Gespräch auf Deutsch.</p>
+      </section>
+
+      <section class="conversation-layout">
+        <aside class="conversation-settings" aria-label="Gesprächseinstellungen">
+          <label for="conversation-level">Sprachniveau</label>
+          <select id="conversation-level">
+            <option value="A1">A1 – Anfänger</option>
+            <option value="A2">A2 – Alltag</option>
+            <option value="B1" selected>B1 – Mittelstufe</option>
+            <option value="B2">B2 – Fortgeschritten</option>
+          </select>
+          <label for="conversation-theme">Thema</label>
+          <select id="conversation-theme"></select>
+          <label for="gemini-key">Google AI API-Schlüssel <span class="optional-label">(optional)</span></label>
+          <input id="gemini-key" class="api-key-input" type="password" autocomplete="off" placeholder="Nur für Gemini-Antworten">
+          <button class="conversation-start" id="conversation-start" type="button">Gespräch starten</button>
+          <button class="conversation-reset" id="conversation-reset" type="button" hidden>Neu beginnen</button>
+          <div class="conversation-options">
+            <label class="voice-toggle">
+              <input id="conversation-voice" type="checkbox" checked>
+              <span>AI spricht laut vor</span>
+            </label>
+          </div>
+          <p class="api-key-note" id="api-key-note">Ohne Schlüssel wird ein lokaler Übungscoach verwendet.</p>
+        </aside>
+
+        <div class="conversation-panel">
+          <div class="conversation-status" id="conversation-status">
+            <span class="status-dot"></span>
+            Wähle Thema und Niveau
+          </div>
+          <div class="conversation-messages" id="conversation-messages" aria-live="polite">
+            <article class="chat-message assistant">
+              <span class="chat-avatar" aria-hidden="true">AI</span>
+              <div class="chat-bubble">
+                <span class="chat-role">Deutsch-Coach</span>
+                <p>Hallo! Wähle zuerst ein Thema und starte das Gespräch.</p>
+              </div>
+            </article>
+          </div>
+          <div class="conversation-composer">
+            <div class="live-transcript" id="live-transcript" hidden></div>
+            <textarea id="conversation-input" rows="2" placeholder="Antworte auf Deutsch…" disabled></textarea>
+            <div class="conversation-actions">
+              <button class="conversation-mic" id="conversation-mic" type="button" disabled>● Sprechen</button>
+              <button class="conversation-send" id="conversation-send" type="button" disabled>Senden ↗</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
