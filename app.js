@@ -111,6 +111,7 @@
   };
   const state = { book: 'KB', lesson: 'all', filter: 'all', query: '', done: new Set(), saved: new Set() };
   const progressKey = 'mein-lernraum-schritte-neu-6';
+  const readAlongCache = new Map();
   const grid = document.querySelector('#audio-grid');
   const chips = document.querySelector('#lesson-chips');
   const search = document.querySelector('#search-input');
@@ -218,6 +219,106 @@
     ].join('');
   }
 
+  function readAlongData(id) {
+    if (readAlongCache.has(id)) return readAlongCache.get(id);
+    const data = { transcript: '', sentences: [], cueTimes: [], storageError: false };
+    try {
+      const stored = JSON.parse(localStorage.getItem(`mein-lernraum-readalong:${id}`) || 'null');
+      if (stored && typeof stored === 'object') {
+        data.transcript = typeof stored.transcript === 'string' ? stored.transcript : '';
+        data.sentences = Array.isArray(stored.sentences)
+          ? stored.sentences.filter((sentence) => typeof sentence === 'string')
+          : [];
+        data.cueTimes = Array.isArray(stored.cueTimes)
+          ? data.sentences.map((_, index) => (
+            Number.isFinite(stored.cueTimes[index]) && stored.cueTimes[index] >= 0
+              ? stored.cueTimes[index]
+              : null
+          ))
+          : [];
+      }
+    } catch {
+      data.storageError = true;
+    }
+    readAlongCache.set(id, data);
+    return data;
+  }
+
+  function saveReadAlongData(id, data) {
+    try {
+      localStorage.setItem(`mein-lernraum-readalong:${id}`, JSON.stringify({
+        transcript: data.transcript,
+        sentences: data.sentences,
+        cueTimes: data.cueTimes,
+      }));
+      data.storageError = false;
+      return true;
+    } catch {
+      data.storageError = true;
+      return false;
+    }
+  }
+
+  function splitSentences(text) {
+    const normalized = text.trim();
+    if (!normalized) return [];
+    const parts = typeof Intl.Segmenter === 'function'
+      ? [...new Intl.Segmenter('de', { granularity: 'sentence' }).segment(normalized)].map((part) => part.segment)
+      : normalized.split(/(?<=[.!?])\s+/);
+    return parts.map((sentence) => sentence.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  }
+
+  function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+    return `${minutes}:${String(remainingSeconds).padStart(2, '0')}`;
+  }
+
+  function updateReadAlongStatus(id, message) {
+    const status = grid.querySelector(`[data-readalong-status="${CSS.escape(id)}"]`);
+    if (status) status.textContent = message;
+  }
+
+  function renderReadAlong(id, panel) {
+    const data = readAlongData(id);
+    const input = panel.querySelector('[data-readalong-input]');
+    const sentences = panel.querySelector('[data-readalong-sentences]');
+    const status = panel.querySelector('[data-readalong-status]');
+    if (document.activeElement !== input) input.value = data.transcript;
+    sentences.innerHTML = data.sentences.map((sentence, index) => {
+      const cueTime = data.cueTimes[index];
+      return `<li class="readalong-sentence" data-sentence-index="${index}">
+        <button class="readalong-sentence-text" type="button" data-readalong-seek="${index}"${cueTime === null ? ' disabled' : ''}>${safeText(sentence)}</button>
+        <button class="readalong-mark" type="button" data-readalong-mark="${index}">${cueTime === null ? 'Zeit markieren' : formatTime(cueTime)}</button>
+      </li>`;
+    }).join('');
+    if (data.storageError) {
+      status.textContent = 'Gespeicherte Daten konnten nicht gelesen oder gespeichert werden.';
+      return;
+    }
+    const marked = data.cueTimes.filter((time) => time !== null).length;
+    status.textContent = data.sentences.length
+      ? `${marked} von ${data.sentences.length} Satzanfängen synchronisiert. Während des Hörens bei jedem Satzbeginn „Zeit markieren“ wählen.`
+      : 'Kopiere den Text dieses Tracks aus dem Transkript-PDF und teile ihn in Sätze auf.';
+  }
+
+  function updateReadAlongActive(id, panel, audio, previousIndex) {
+    const data = readAlongData(id);
+    let activeIndex = -1;
+    data.cueTimes.forEach((time, index) => {
+      if (time !== null && time <= audio.currentTime) activeIndex = index;
+    });
+    panel.querySelectorAll('.readalong-sentence').forEach((sentence, index) => {
+      sentence.classList.toggle('is-active', index === activeIndex);
+      if (index === activeIndex) sentence.setAttribute('aria-current', 'true');
+      else sentence.removeAttribute('aria-current');
+    });
+    if (activeIndex !== previousIndex && activeIndex >= 0 && !panel.hidden) {
+      panel.querySelector(`[data-sentence-index="${activeIndex}"]`)?.scrollIntoView({ block: 'nearest' });
+    }
+    return activeIndex;
+  }
+
   function renderAudios() {
     const filtered = bookAudios().filter((audio) => {
       const id = trackId(audio);
@@ -242,6 +343,7 @@
       const exercise = audio.book === 'AB' && /^\d/.test(reference)
         ? `Übung ${reference.replace(/^(\d+)\s+(\d+)$/, '$1 · $2')}`
         : reference;
+      const hasReadAlong = audio.book === 'KB' && audio.lesson === 'L11' && audio.track === 1;
       return `<article class="audio-card">
         <div class="audio-card-top">
           <span class="lesson-badge${audio.book === 'AB' ? ' is-ab' : ''}">${safeText(audio.lesson)}</span>
@@ -249,16 +351,41 @@
           <span class="track-number">TRACK ${String(audio.track).padStart(2, '0')}</span>
         </div>
         <audio controls preload="none" src="${safeText(audio.src)}" aria-label="${safeText(audio.lesson)} ${safeText(exercise)}"></audio>
-        <div class="audio-actions">
+        <div class="audio-actions${hasReadAlong ? ' has-readalong' : ''}">
           <a class="doc-link" href="${safeText(bookDoc.transcript)}" target="_blank" rel="noopener"><span aria-hidden="true">▤</span> Transkript</a>
+          ${hasReadAlong ? `<button class="readalong-toggle" type="button" data-readalong-toggle="${safeText(id)}" aria-expanded="false">Mitlesen</button>` : ''}
           <a class="doc-link" href="${safeText(bookDoc.solutions)}" target="_blank" rel="noopener"><span aria-hidden="true">✓</span> Lösungen</a>
           <span class="card-spacer"></span>
           <button class="practice-button" type="button" data-practice="${safeText(id)}">Sprechen</button>
           <button class="save-button${saved ? ' is-saved' : ''}" type="button" data-save="${safeText(id)}" aria-label="${saved ? 'Aus Merkliste entfernen' : 'Auf Merkliste setzen'}" aria-pressed="${saved}" title="${saved ? 'Aus Merkliste entfernen' : 'Auf Merkliste setzen'}">${saved ? '★' : '☆'}</button>
           <button class="done-button${done ? ' is-done' : ''}" type="button" data-done="${safeText(id)}" aria-pressed="${done}">${done ? '✓ Geübt' : 'Als geübt markieren'}</button>
         </div>
+        ${hasReadAlong ? `<section class="readalong-panel" data-readalong-panel="${safeText(id)}" aria-label="Satzweises Mitlesen" hidden>
+          <p class="readalong-help">Kopiere nur den Dialog dieses Tracks aus dem Transkript-PDF und füge ihn hier ein. Beim ersten Hören markierst du den Beginn jedes Satzes; danach folgt die Markierung automatisch. Deine Texte und Zeiten bleiben in diesem Browser gespeichert.</p>
+          <label class="readalong-label">Transkripttext
+            <textarea data-readalong-input="${safeText(id)}" rows="5" placeholder="Transkripttext hier einfügen …"></textarea>
+          </label>
+          <div class="readalong-controls">
+            <button class="readalong-action" type="button" data-readalong-split="${safeText(id)}">Sätze erstellen</button>
+            <button class="readalong-action" type="button" data-readalong-reset="${safeText(id)}">Zeiten zurücksetzen</button>
+            <span class="readalong-status" data-readalong-status="${safeText(id)}" role="status"></span>
+          </div>
+          <ol class="readalong-sentences" data-readalong-sentences="${safeText(id)}"></ol>
+        </section>` : ''}
       </article>`;
     }).join('');
+    grid.querySelectorAll('[data-readalong-panel]').forEach((panel) => {
+      const card = panel.closest('.audio-card');
+      const audio = card.querySelector('audio');
+      const id = panel.dataset.readalongPanel;
+      let previousIndex = -1;
+      renderReadAlong(id, panel);
+      const update = () => {
+        previousIndex = updateReadAlongActive(id, panel, audio, previousIndex);
+      };
+      audio.addEventListener('timeupdate', update);
+      audio.addEventListener('seeked', update);
+    });
   }
 
   function renderBook() {
@@ -682,6 +809,74 @@
     const doneButton = event.target.closest('[data-done]');
     const saveButton = event.target.closest('[data-save]');
     const practiceButton = event.target.closest('[data-practice]');
+    const readAlongToggle = event.target.closest('[data-readalong-toggle]');
+    const readAlongSplit = event.target.closest('[data-readalong-split]');
+    const readAlongReset = event.target.closest('[data-readalong-reset]');
+    const readAlongMark = event.target.closest('[data-readalong-mark]');
+    const readAlongSeek = event.target.closest('[data-readalong-seek]');
+    if (readAlongToggle) {
+      const panel = readAlongToggle.closest('.audio-card').querySelector('.readalong-panel');
+      panel.hidden = !panel.hidden;
+      readAlongToggle.setAttribute('aria-expanded', String(!panel.hidden));
+      if (!panel.hidden) renderReadAlong(readAlongToggle.dataset.readalongToggle, panel);
+      return;
+    }
+    if (readAlongSplit) {
+      const id = readAlongSplit.dataset.readalongSplit;
+      const panel = readAlongSplit.closest('.audio-card').querySelector('.readalong-panel');
+      const data = readAlongData(id);
+      data.transcript = panel.querySelector('[data-readalong-input]').value;
+      data.sentences = splitSentences(data.transcript);
+      data.cueTimes = Array(data.sentences.length).fill(null);
+      if (!data.sentences.length) {
+        updateReadAlongStatus(id, 'Bitte füge zuerst den Transkripttext ein.');
+        return;
+      }
+      saveReadAlongData(id, data);
+      renderReadAlong(id, panel);
+      return;
+    }
+    if (readAlongReset) {
+      const id = readAlongReset.dataset.readalongReset;
+      const panel = readAlongReset.closest('.audio-card').querySelector('.readalong-panel');
+      const data = readAlongData(id);
+      data.cueTimes = Array(data.sentences.length).fill(null);
+      saveReadAlongData(id, data);
+      renderReadAlong(id, panel);
+      return;
+    }
+    if (readAlongMark) {
+      const index = Number(readAlongMark.dataset.readalongMark);
+      const card = readAlongMark.closest('.audio-card');
+      const panel = card.querySelector('.readalong-panel');
+      const id = panel.dataset.readalongPanel;
+      const audio = card.querySelector('audio');
+      const data = readAlongData(id);
+      const previousCue = data.cueTimes.slice(0, index).filter((time) => time !== null).at(-1);
+      const nextCue = data.cueTimes.slice(index + 1).find((time) => time !== null);
+      if ((previousCue !== undefined && audio.currentTime < previousCue)
+        || (nextCue !== undefined && audio.currentTime > nextCue)) {
+        updateReadAlongStatus(id, 'Die Zeitpunkte müssen in der Reihenfolge der Sätze liegen.');
+        return;
+      }
+      data.cueTimes[index] = audio.currentTime;
+      saveReadAlongData(id, data);
+      renderReadAlong(id, panel);
+      return;
+    }
+    if (readAlongSeek) {
+      const index = Number(readAlongSeek.dataset.readalongSeek);
+      const card = readAlongSeek.closest('.audio-card');
+      const panel = card.querySelector('.readalong-panel');
+      const id = panel.dataset.readalongPanel;
+      const cueTime = readAlongData(id).cueTimes[index];
+      if (cueTime !== null) {
+        const audio = card.querySelector('audio');
+        audio.currentTime = cueTime;
+        audio.play().catch(() => updateReadAlongStatus(id, 'Die Wiedergabe konnte nicht gestartet werden.'));
+      }
+      return;
+    }
     if (practiceButton) {
       const audio = audios.find((item) => trackId(item) === practiceButton.dataset.practice);
       if (audio) openPractice(audio);

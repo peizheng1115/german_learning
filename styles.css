@@ -172,9 +172,26 @@ h1 span { color: #efb18a; }
 .audio-card audio { width: 100%; height: 32px; display: block; accent-color: var(--green); }
 .audio-card audio::-webkit-media-controls-panel { background: #f1f3ed; }
 .audio-actions { display: flex; align-items: center; gap: 12px; padding-top: 10px; }
+.audio-actions.has-readalong { flex-wrap: wrap; }
 .doc-link { display: inline-flex; align-items: center; gap: 4px; color: #67736a; font-size: 9px; text-decoration: none; }
 .doc-link:hover { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
 .doc-link span { font-size: 11px; }
+.readalong-toggle, .readalong-action, .readalong-mark { border: 1px solid #dfe4da; border-radius: 3px; background: #fffefa; color: var(--green); font-size: 9px; cursor: pointer; }
+.readalong-toggle { padding: 4px 7px; }
+.readalong-toggle:hover, .readalong-action:hover, .readalong-mark:hover { border-color: #9aaa9a; background: #f3f6f0; }
+.readalong-panel { margin-top: 12px; padding: 12px; border: 1px solid #e5e9e0; border-radius: 5px; background: #fafbf8; }
+.readalong-help { margin: 0 0 10px; color: #667169; font-size: 10px; line-height: 1.5; }
+.readalong-label { display: grid; gap: 5px; color: #4b574e; font-size: 10px; font-weight: 700; }
+.readalong-label textarea { width: 100%; min-height: 90px; resize: vertical; padding: 8px; border: 1px solid #dfe4da; border-radius: 4px; background: #fffefa; color: var(--ink); font: 11px/1.5 'DM Sans', sans-serif; }
+.readalong-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.readalong-action, .readalong-mark { padding: 5px 7px; }
+.readalong-status { flex: 1 1 220px; color: #788177; font-size: 9px; line-height: 1.4; }
+.readalong-sentences { display: grid; gap: 4px; max-height: 310px; overflow-y: auto; margin: 10px 0 0; padding: 0; list-style: none; }
+.readalong-sentence { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; padding: 6px 7px; border-radius: 4px; }
+.readalong-sentence.is-active { background: #e9f0e7; box-shadow: inset 3px 0 var(--green); }
+.readalong-sentence-text { padding: 0; border: 0; background: transparent; color: #3e4a40; font: 11px/1.5 'DM Sans', sans-serif; text-align: left; cursor: pointer; }
+.readalong-sentence-text:disabled { cursor: default; }
+.readalong-mark { white-space: nowrap; }
 .card-spacer { flex: 1; }
 .save-button, .done-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 0; background: transparent; color: #8c938b; font-size: 9px; cursor: pointer; }
 .save-button { padding: 3px; font-size: 14px; }
